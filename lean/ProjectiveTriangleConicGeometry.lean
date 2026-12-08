@@ -263,13 +263,17 @@ theorem nine_point_circle_all_nine_points_exact_radius
     Exact rational Cartesian proof of Feuerbach's Theorem (1822) and Euler's `OI² = R² - 2Rr`
     under the unit-incircle tangency parameterization `I = (0, 0), r = 1`, with vertices
     `A = ((1-t₂t₃)/(1+t₂t₃), (t₂+t₃)/(1+t₂t₃))` (cyclically) and cleared denominator
-    `D = (1+t₁t₂)(1+t₂t₃)(1+t₃t₁)`:
-    (i) Exact circumcircle membership `‖4DO - 4DA‖² = R₄²` and Euler's law `‖4DO‖² = R₄² - 8DR₄`;
+    `D = (1+t₁t₂)(1+t₂t₃)(1+t₃t₁)` (`D < 0` yields `R = R₄/(4D) > 0` with true incenter `I = (0,0)`):
+    (i) Exact circumcircle membership `‖4DO - 4DA‖² = ‖4DO - 4DB‖² = ‖4DO - 4DC‖² = R₄²`
+        and Euler's law `‖4DO‖² = R₄² - 8DR₄`;
     (ii) **Pythagorean-Triple Feuerbach Identity**: setting `P_e = e₁ + 3e₃` and `Q_e = 3 + e₂`,
          the cleared nine-point center satisfies `8DN_x = Q_e² - P_e²`, `8DN_y = 2P_e Q_e`, and
          `R₄ - 8D = -(P_e² + Q_e²)`, reducing `‖N - I‖² = (R/2 - 1)²` identically to Euclid's
          identity `(Q_e² - P_e²)² + (2P_e Q_e)² = (P_e² + Q_e²)²`;
-    (iii) Exact excircle Euler law `‖O - I_a‖² = R² + 2R r_a` and external Feuerbach tangency
+    (iii) Exact `A`-excircle identification via all three sideline tangency equations
+          `(1-t₁²) I_{ax} + 2t₁ I_{ay} - (1+t₁²) D = +(1+t₁²) r_a`,
+          `(1-t_k²) I_{ax} + 2t_k I_{ay} - (1+t_k²) D = -(1+t_k²) r_a` (`k=2,3`),
+          excircle Euler law `‖O - I_a‖² = R² + 2R r_a`, and external Feuerbach tangency
           `‖N - I_a‖² = (R/2 + r_a)²` (cleared by `16D²` and `64D²`). -/
 theorem feuerbach_nine_point_incircle_and_excircle_tangency
     (t1 t2 t3 : Int) :
@@ -295,11 +299,16 @@ theorem feuerbach_nine_point_incircle_and_excircle_tangency
     let ra := -(t1 - t2) * (t1 - t3) * d23;
     D = 1 + e2 + e1 * e3 + e3 ^ 2 ∧
     (Ox4 - 4 * Ax) ^ 2 + (Oy4 - 4 * Ay) ^ 2 = R4 ^ 2 ∧
+    (Ox4 - 4 * Bx) ^ 2 + (Oy4 - 4 * By) ^ 2 = R4 ^ 2 ∧
+    (Ox4 - 4 * Cx) ^ 2 + (Oy4 - 4 * Cy) ^ 2 = R4 ^ 2 ∧
     Ox4 ^ 2 + Oy4 ^ 2 = R4 ^ 2 - 8 * D * R4 ∧
     Nx8 = Qe ^ 2 - Pe ^ 2 ∧
     Ny8 = 2 * Pe * Qe ∧
     R4 - 8 * D = -(Pe ^ 2 + Qe ^ 2) ∧
     Nx8 ^ 2 + Ny8 ^ 2 = (R4 - 8 * D) ^ 2 ∧
+    (1 - t1 ^ 2) * Iax + 2 * t1 * Iay - (1 + t1 ^ 2) * D = (1 + t1 ^ 2) * ra ∧
+    (1 - t2 ^ 2) * Iax + 2 * t2 * Iay - (1 + t2 ^ 2) * D = -((1 + t2 ^ 2) * ra) ∧
+    (1 - t3 ^ 2) * Iax + 2 * t3 * Iay - (1 + t3 ^ 2) * D = -((1 + t3 ^ 2) * ra) ∧
     (Ox4 - 4 * Iax) ^ 2 + (Oy4 - 4 * Iay) ^ 2 = R4 ^ 2 + 8 * R4 * ra ∧
     (Nx8 - 8 * Iax) ^ 2 + (Ny8 - 8 * Iay) ^ 2 = (R4 + 8 * ra) ^ 2 := by
   dsimp only
@@ -383,6 +392,60 @@ theorem feuerbach_nine_point_incircle_and_excircle_tangency
     have hRa : -((1 + t1 ^ 2) * (1 + t2 ^ 2) * (1 + t3 ^ 2))
         = -((t1 * t2 * t3 - t1 + t2 + t3) ^ 2 + (1 + t1 * t2 + t1 * t3 - t2 * t3) ^ 2) := by grind
     rw [hAx, hAy, hRa]; grind
+  have hOB :
+      (-(3 * t1 ^ 2 * t2 ^ 2 * t3 ^ 2 + t1 ^ 2 * t2 ^ 2 + t1 ^ 2 * t3 ^ 2 - t1 ^ 2
+         + t2 ^ 2 * t3 ^ 2 - t2 ^ 2 - t3 ^ 2 - 3)
+       - 4 * ((1 - t3 * t1) * (1 + t2 * t3) * (1 + t1 * t2))) ^ 2
+      + (2 * (t1 ^ 2 * t2 ^ 2 * t3 + t1 ^ 2 * t2 * t3 ^ 2 + t1 ^ 2 * t2 + t1 ^ 2 * t3
+         + t1 * t2 ^ 2 * t3 ^ 2 + t1 * t2 ^ 2 + t1 * t3 ^ 2 + t1
+         + t2 ^ 2 * t3 + t2 * t3 ^ 2 + t2 + t3)
+       - 4 * ((t3 + t1) * (1 + t2 * t3) * (1 + t1 * t2))) ^ 2
+      = (-((1 + t1 ^ 2) * (1 + t2 ^ 2) * (1 + t3 ^ 2))) ^ 2 := by
+    have hBx : -(3 * t1 ^ 2 * t2 ^ 2 * t3 ^ 2 + t1 ^ 2 * t2 ^ 2 + t1 ^ 2 * t3 ^ 2 - t1 ^ 2
+                 + t2 ^ 2 * t3 ^ 2 - t2 ^ 2 - t3 ^ 2 - 3)
+               - 4 * ((1 - t3 * t1) * (1 + t2 * t3) * (1 + t1 * t2))
+        = (t1 * t2 * t3 + t1 - t2 + t3) ^ 2 - (1 + t1 * t2 - t1 * t3 + t2 * t3) ^ 2 := by grind
+    have hBy : 2 * (t1 ^ 2 * t2 ^ 2 * t3 + t1 ^ 2 * t2 * t3 ^ 2 + t1 ^ 2 * t2 + t1 ^ 2 * t3
+                 + t1 * t2 ^ 2 * t3 ^ 2 + t1 * t2 ^ 2 + t1 * t3 ^ 2 + t1
+                 + t2 ^ 2 * t3 + t2 * t3 ^ 2 + t2 + t3)
+               - 4 * ((t3 + t1) * (1 + t2 * t3) * (1 + t1 * t2))
+        = -2 * (t1 * t2 * t3 + t1 - t2 + t3) * (1 + t1 * t2 - t1 * t3 + t2 * t3) := by grind
+    have hRb : -((1 + t1 ^ 2) * (1 + t2 ^ 2) * (1 + t3 ^ 2))
+        = -((t1 * t2 * t3 + t1 - t2 + t3) ^ 2 + (1 + t1 * t2 - t1 * t3 + t2 * t3) ^ 2) := by grind
+    rw [hBx, hBy, hRb]; grind
+  have hOC :
+      (-(3 * t1 ^ 2 * t2 ^ 2 * t3 ^ 2 + t1 ^ 2 * t2 ^ 2 + t1 ^ 2 * t3 ^ 2 - t1 ^ 2
+         + t2 ^ 2 * t3 ^ 2 - t2 ^ 2 - t3 ^ 2 - 3)
+       - 4 * ((1 - t1 * t2) * (1 + t3 * t1) * (1 + t2 * t3))) ^ 2
+      + (2 * (t1 ^ 2 * t2 ^ 2 * t3 + t1 ^ 2 * t2 * t3 ^ 2 + t1 ^ 2 * t2 + t1 ^ 2 * t3
+         + t1 * t2 ^ 2 * t3 ^ 2 + t1 * t2 ^ 2 + t1 * t3 ^ 2 + t1
+         + t2 ^ 2 * t3 + t2 * t3 ^ 2 + t2 + t3)
+       - 4 * ((t1 + t2) * (1 + t3 * t1) * (1 + t2 * t3))) ^ 2
+      = (-((1 + t1 ^ 2) * (1 + t2 ^ 2) * (1 + t3 ^ 2))) ^ 2 := by
+    have hCx : -(3 * t1 ^ 2 * t2 ^ 2 * t3 ^ 2 + t1 ^ 2 * t2 ^ 2 + t1 ^ 2 * t3 ^ 2 - t1 ^ 2
+                 + t2 ^ 2 * t3 ^ 2 - t2 ^ 2 - t3 ^ 2 - 3)
+               - 4 * ((1 - t1 * t2) * (1 + t3 * t1) * (1 + t2 * t3))
+        = (t1 * t2 * t3 + t1 + t2 - t3) ^ 2 - (1 - t1 * t2 + t1 * t3 + t2 * t3) ^ 2 := by grind
+    have hCy : 2 * (t1 ^ 2 * t2 ^ 2 * t3 + t1 ^ 2 * t2 * t3 ^ 2 + t1 ^ 2 * t2 + t1 ^ 2 * t3
+                 + t1 * t2 ^ 2 * t3 ^ 2 + t1 * t2 ^ 2 + t1 * t3 ^ 2 + t1
+                 + t2 ^ 2 * t3 + t2 * t3 ^ 2 + t2 + t3)
+               - 4 * ((t1 + t2) * (1 + t3 * t1) * (1 + t2 * t3))
+        = -2 * (t1 * t2 * t3 + t1 + t2 - t3) * (1 - t1 * t2 + t1 * t3 + t2 * t3) := by grind
+    have hRc : -((1 + t1 ^ 2) * (1 + t2 ^ 2) * (1 + t3 ^ 2))
+        = -((t1 * t2 * t3 + t1 + t2 - t3) ^ 2 + (1 - t1 * t2 + t1 * t3 + t2 * t3) ^ 2) := by grind
+    rw [hCx, hCy, hRc]; grind
+  have hTan1 : (1 - t1 ^ 2) * (-(1 + t1 ^ 2) * (t2 * t3 - 1) * (1 + t2 * t3))
+               + 2 * t1 * ((1 + t1 ^ 2) * (t2 + t3) * (1 + t2 * t3))
+               - (1 + t1 ^ 2) * ((1 + t1 * t2) * (1 + t2 * t3) * (1 + t3 * t1))
+               = (1 + t1 ^ 2) * (-(t1 - t2) * (t1 - t3) * (1 + t2 * t3)) := by grind
+  have hTan2 : (1 - t2 ^ 2) * (-(1 + t1 ^ 2) * (t2 * t3 - 1) * (1 + t2 * t3))
+               + 2 * t2 * ((1 + t1 ^ 2) * (t2 + t3) * (1 + t2 * t3))
+               - (1 + t2 ^ 2) * ((1 + t1 * t2) * (1 + t2 * t3) * (1 + t3 * t1))
+               = -((1 + t2 ^ 2) * (-(t1 - t2) * (t1 - t3) * (1 + t2 * t3))) := by grind
+  have hTan3 : (1 - t3 ^ 2) * (-(1 + t1 ^ 2) * (t2 * t3 - 1) * (1 + t2 * t3))
+               + 2 * t3 * ((1 + t1 ^ 2) * (t2 + t3) * (1 + t2 * t3))
+               - (1 + t3 ^ 2) * ((1 + t1 * t2) * (1 + t2 * t3) * (1 + t3 * t1))
+               = -((1 + t3 ^ 2) * (-(t1 - t2) * (t1 - t3) * (1 + t2 * t3))) := by grind
   have hExR : -((1 + t1 ^ 2) * (1 + t2 ^ 2) * (1 + t3 ^ 2))
               + 8 * (-(t1 - t2) * (t1 - t3) * (1 + t2 * t3))
       = -((3 * t1 - t2 - t3 + t1 * t2 * t3) ^ 2 + (1 - t1 * t2 - t1 * t3 + 3 * t2 * t3) ^ 2) := by grind
@@ -448,7 +511,7 @@ theorem feuerbach_nine_point_incircle_and_excircle_tangency
     generalize (t2 + t3) = S23
     generalize (t2 * t3) = P23
     grind
-  exact ⟨hD, hOA, hOI, hNx, hNy, hR8, hFeuIn, hOIa, hFeuEx⟩
+  exact ⟨hD, hOA, hOB, hOC, hOI, hNx, hNy, hR8, hFeuIn, hTan1, hTan2, hTan3, hOIa, hFeuEx⟩
 
 /-- **Theorem 10** (`gergonne_nagel_spieker_collinearity_and_conjugacy`):
     Under tangent-segment coordinates `a = v + w`, `b = w + u`, `c = u + v`, `s = u + v + w`:
@@ -557,11 +620,11 @@ theorem euler_gerretsen_and_blundon_triangle_inequalities
 
 /-! ## Section 4: Lemoine Symmedian, Brocard Geometry, Steiner–Marden Ellipses & Kiepert -/
 
-/-- **Theorem 12** (`lemoine_symmedian_point_l2_minimizer_and_cosine_circle`):
+/-- **Theorem 12** (`lemoine_symmedian_point_l2_minimizer_sos`):
     Exact Lemoine symmedian point `K = (a² : b² : c²)` `L²` distance minimizer:
     `(a² + b² + c²)*(d_a² + d_b² + d_c²) - (a*d_a + b*d_b + c*d_c)² = (a*d_b - b*d_a)² + (b*d_c - c*d_b)² + (c*d_a - a*d_c)² ≥ 0`,
     with equality iff `a*d_b = b*d_a ∧ b*d_c = c*d_b ∧ c*d_a = a*d_c` (i.e. `d_a : d_b : d_c = a : b : c`). -/
-theorem lemoine_symmedian_point_l2_minimizer_and_cosine_circle
+theorem lemoine_symmedian_point_l2_minimizer_sos
     (a b c da db dc : Int) :
     (a ^ 2 + b ^ 2 + c ^ 2) * (da ^ 2 + db ^ 2 + dc ^ 2) - (a * da + b * db + c * dc) ^ 2
       = (a * db - b * da) ^ 2 + (b * dc - c * db) ^ 2 + (c * da - a * dc) ^ 2 ∧
@@ -919,12 +982,14 @@ theorem connes_morley_algebraic_trisector_ring_identity
   exact ⟨by decide, hclos, hmorley⟩
 
 /-- **Theorem 18** (`napoleon_outer_inner_equilateral_and_area_difference`):
-    Exact Eisenstein `Z[ω]` certification of Napoleon's Theorem for arbitrary `A, B, C ∈ Z[ω]`:
-    (i) Outer Napoleon centroids `N₁, N₂, N₃` (scaled by `3`) satisfy `N₁ + ω² N₂ + ω N₃ = 0`
-        (strictly equilateral) and `N₁ + N₂ + N₃ = 3*(A + B + C)` (shared centroid `G`);
-    (ii) Inner Napoleon centroids `M₁, M₂, M₃` satisfy `M₁ + ω M₂ + ω² M₃ = 0` and share `G`;
-    (iii) Exact area difference law `N(N₁ - N₂) - N(M₁ - M₂) = -9 * det_ω(A, B, C)`
-          (i.e. `Area(Δ_out) - Area(Δ_in) = Area(Δ_ABC)` up to orientation sign). -/
+    Exact Eisenstein `Z[ω]` certification of Napoleon's Theorem for arbitrary `A, B, C ∈ Z[ω]`
+    (aligned with counterclockwise orientation `det_ω(A,B,C) > 0` under `ω = e^{2πi/3}`):
+    (i) Outer Napoleon centroids `N₁, N₂, N₃` (scaled by `3`, `N₁ = (1-ω²)B + (1-ω)C` cyclically)
+        satisfy `N₁ + ω N₂ + ω² N₃ = 0` (strictly equilateral) and `N₁ + N₂ + N₃ = 3*(A + B + C)`;
+    (ii) Inner Napoleon centroids `M₁, M₂, M₃` (`M₁ = (1-ω)B + (1-ω²)C` cyclically) satisfy
+         `M₁ + ω² M₂ + ω M₃ = 0` and share the centroid `G`;
+    (iii) Exact area difference law `N(N₁ - N₂) - N(M₁ - M₂) = +9 * det_ω(A, B, C)`
+          (i.e. `Area(Δ_out) - Area(Δ_in) = Area(Δ_ABC)` for positively oriented triangles). -/
 theorem napoleon_outer_inner_equilateral_and_area_difference
     (ar ai br bi cr ci : Int) :
     let om : Int × Int := (0, 1);
@@ -932,18 +997,18 @@ theorem napoleon_outer_inner_equilateral_and_area_difference
     let o1 := eSub (1, 0) om;
     let o2 := eSub (1, 0) om2;
     let A := (ar, ai); let B := (br, bi); let C := (cr, ci);
-    let N1 := eAdd (eMul o1 B) (eMul o2 C);
-    let N2 := eAdd (eMul o1 C) (eMul o2 A);
-    let N3 := eAdd (eMul o1 A) (eMul o2 B);
-    let M1 := eAdd (eMul o2 B) (eMul o1 C);
-    let M2 := eAdd (eMul o2 C) (eMul o1 A);
-    let M3 := eAdd (eMul o2 A) (eMul o1 B);
+    let N1 := eAdd (eMul o2 B) (eMul o1 C);
+    let N2 := eAdd (eMul o2 C) (eMul o1 A);
+    let N3 := eAdd (eMul o2 A) (eMul o1 B);
+    let M1 := eAdd (eMul o1 B) (eMul o2 C);
+    let M2 := eAdd (eMul o1 C) (eMul o2 A);
+    let M3 := eAdd (eMul o1 A) (eMul o2 B);
     let detE := (br - ar) * (ci - ai) - (bi - ai) * (cr - ar);
-    eAdd (eAdd N1 (eMul om2 N2)) (eMul om N3) = (0, 0) ∧
-    eAdd (eAdd M1 (eMul om M2)) (eMul om2 M3) = (0, 0) ∧
+    eAdd (eAdd N1 (eMul om N2)) (eMul om2 N3) = (0, 0) ∧
+    eAdd (eAdd M1 (eMul om2 M2)) (eMul om M3) = (0, 0) ∧
     eAdd (eAdd N1 N2) N3 = eMul (3, 0) (eAdd (eAdd A B) C) ∧
     eAdd (eAdd M1 M2) M3 = eMul (3, 0) (eAdd (eAdd A B) C) ∧
-    eNorm (eSub N1 N2) - eNorm (eSub M1 M2) = -9 * detE := by
+    eNorm (eSub N1 N2) - eNorm (eSub M1 M2) = 9 * detE := by
   dsimp only [eAdd, eSub, eMul, eNorm]
   refine ⟨Prod.ext (by grind) (by grind),
           Prod.ext (by grind) (by grind),
@@ -953,19 +1018,22 @@ theorem napoleon_outer_inner_equilateral_and_area_difference
 
 /-- **Theorem 19** (`fermat_torricelli_exact_distance_quartic_and_concurrence`):
     Exact `Z[ω]` certification of the Fermat–Torricelli triangle construction with outer equilateral
-    apexes `A' = -ω B - ω² C`, `B' = -ω C - ω² A`, `C' = -ω A - ω² B`:
-    (i) Exact `120°` rotation `ω²*(A - A') = B - B'` and `ω*(A - A') = C - C'`;
-    (ii) Equal squared Fermat–Torricelli lengths `L² = N(A-A') = N(B-B') = N(C-C')`;
-    (iii) Exact length law `2*L² = a² + b² + c² - 3*det_ω` and quartic
-          `(2*L² - (a²+b²+c²))² = 9*det_ω² = 3*(2(a²b²+b²c²+c²a²) - (a⁴+b⁴+c⁴)) = 48*Δ²`. -/
+    apexes `A' = -ω² B - ω C`, `B' = -ω² C - ω A`, `C' = -ω² A - ω B` (aligned with CCW
+    orientation `det_ω(A,B,C) > 0` under `ω = e^{2πi/3}`):
+    (i) Exact `120°` rotation `ω*(A - A') = B - B'` and `ω²*(A - A') = C - C'`;
+    (ii) Equal squared Torricelli chord lengths `L² = N(A-A') = N(B-B') = N(C-C')`;
+    (iii) Exact length law `2*L² = a² + b² + c² + 3*det_ω` and quartic
+          `(2*L² - (a²+b²+c²))² = 9*det_ω² = 3*(2(a²b²+b²c²+c²a²) - (a⁴+b⁴+c⁴)) = 48*Δ²`;
+    (iv) Exact projective concurrence of lines `AA'`, `BB'`, `CC'` via vanishing `3×3` line
+         determinant `det3(L_{AA'}, L_{BB'}, L_{CC'}) = 0`. -/
 theorem fermat_torricelli_exact_distance_quartic_and_concurrence
     (ar ai br bi cr ci : Int) :
     let om : Int × Int := (0, 1);
     let om2 : Int × Int := (-1, -1);
     let A := (ar, ai); let B := (br, bi); let C := (cr, ci);
-    let Ap := eSub (eMul (eSub (0, 0) om) B) (eMul om2 C);
-    let Bp := eSub (eMul (eSub (0, 0) om) C) (eMul om2 A);
-    let Cp := eSub (eMul (eSub (0, 0) om) A) (eMul om2 B);
+    let Ap := eSub (eMul (eSub (0, 0) om2) B) (eMul om C);
+    let Bp := eSub (eMul (eSub (0, 0) om2) C) (eMul om A);
+    let Cp := eSub (eMul (eSub (0, 0) om2) A) (eMul om B);
     let L1 := eNorm (eSub A Ap);
     let L2 := eNorm (eSub B Bp);
     let L3 := eNorm (eSub C Cp);
@@ -973,28 +1041,35 @@ theorem fermat_torricelli_exact_distance_quartic_and_concurrence
     let b2 := eNorm (eSub C A);
     let c2 := eNorm (eSub A B);
     let detE := (br - ar) * (ci - ai) - (bi - ai) * (cr - ar);
-    eMul om2 (eSub A Ap) = eSub B Bp ∧
-    eMul om (eSub A Ap) = eSub C Cp ∧
+    let lA1 := A.2 - Ap.2; let lA2 := Ap.1 - A.1; let lA3 := A.1 * Ap.2 - A.2 * Ap.1;
+    let lB1 := B.2 - Bp.2; let lB2 := Bp.1 - B.1; let lB3 := B.1 * Bp.2 - B.2 * Bp.1;
+    let lC1 := C.2 - Cp.2; let lC2 := Cp.1 - C.1; let lC3 := C.1 * Cp.2 - C.2 * Cp.1;
+    eMul om (eSub A Ap) = eSub B Bp ∧
+    eMul om2 (eSub A Ap) = eSub C Cp ∧
     L1 = L2 ∧ L2 = L3 ∧
-    2 * L1 = a2 + b2 + c2 - 3 * detE ∧
-    (2 * L1 - (a2 + b2 + c2)) ^ 2 = 3 * (2 * (a2 * b2 + b2 * c2 + c2 * a2) - (a2 ^ 2 + b2 ^ 2 + c2 ^ 2)) := by
-  intro om om2 A B C Ap Bp Cp L1 L2 L3 a2 b2 c2 detE
-  have h2L : 2 * L1 = a2 + b2 + c2 - 3 * detE := by
+    2 * L1 = a2 + b2 + c2 + 3 * detE ∧
+    (2 * L1 - (a2 + b2 + c2)) ^ 2 = 3 * (2 * (a2 * b2 + b2 * c2 + c2 * a2) - (a2 ^ 2 + b2 ^ 2 + c2 ^ 2)) ∧
+    det3 lA1 lA2 lA3 lB1 lB2 lB3 lC1 lC2 lC3 = 0 := by
+  intro om om2 A B C Ap Bp Cp L1 L2 L3 a2 b2 c2 detE lA1 lA2 lA3 lB1 lB2 lB3 lC1 lC2 lC3
+  have h2L : 2 * L1 = a2 + b2 + c2 + 3 * detE := by
     dsimp only [L1, a2, b2, c2, detE, A, B, C, Ap, om, om2, eAdd, eSub, eMul, eNorm]; grind
   have hdet : 3 * detE ^ 2 = 2 * (a2 * b2 + b2 * c2 + c2 * a2) - (a2 ^ 2 + b2 ^ 2 + c2 ^ 2) := by
     dsimp only [a2, b2, c2, detE, A, B, C, eSub, eNorm]; grind
-  refine ⟨?_, ?_, ?_, ?_, h2L, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, h2L, ?_, ?_⟩
   · dsimp only [A, B, C, Ap, Bp, om, om2, eAdd, eSub, eMul]; exact Prod.ext (by grind) (by grind)
   · dsimp only [A, B, C, Ap, Cp, om, om2, eAdd, eSub, eMul]; exact Prod.ext (by grind) (by grind)
   · dsimp only [L1, L2, A, B, C, Ap, Bp, om, om2, eAdd, eSub, eMul, eNorm]; grind
   · dsimp only [L2, L3, A, B, C, Bp, Cp, om, om2, eAdd, eSub, eMul, eNorm]; grind
   · rw [h2L]; grind
+  · dsimp only [det3, lA1, lA2, lA3, lB1, lB2, lB3, lC1, lC2, lC3, A, B, C, Ap, Bp, Cp, om, om2, eAdd, eSub, eMul]
+    clear h2L hdet; grind
 
 /-- **Theorem 20** (`viviani_equilateral_and_all_d_simplex_altitude_law`):
     (i) Exact planar signed-area Viviani partition `[PBC] + [PCA] + [PAB] = [ABC]` for arbitrary
         `P, A, B, C ∈ Z²` (yielding `d_a + d_b + d_c = h` whenever `a = b = c`);
-    (ii) Universal all-dimension `n : Nat` regular-simplex Viviani conservation: if `A₀ > 0`
-         and `∑_{i=0}^{n-1} A₀ * d_i = A₀ * H`, then `∑_{i=0}^{n-1} d_i = H`. -/
+    (ii) Algebraic volume-factorization cancellation for arbitrary facet count `n : Nat`: whenever
+         `A₀ ≠ 0` and the equal-facet volume partition `∑_{i=0}^{n-1} A₀ * d_i = A₀ * H` holds,
+         scalar distributivity and integral-domain cancellation yield `∑_{i=0}^{n-1} d_i = H`. -/
 theorem viviani_equilateral_and_all_d_simplex_altitude_law
     (px py x1 y1 x2 y2 x3 y3 A0 H : Int) (hA0 : A0 ≠ 0) (dist : Nat → Int) (n : Nat) :
     let ar := fun (ax ay bx by_ cx cy : Int) => (bx - ax) * (cy - ay) - (by_ - ay) * (cx - ax);
@@ -1016,11 +1091,15 @@ theorem viviani_equilateral_and_all_d_simplex_altitude_law
   · omega
 
 /-- **Theorem 21** (`van_aubel_quadrilateral_orthogonality_and_thebault_midpoint`):
-    Exact Gaussian-integer `Z[i]` proof of Van Aubel's Quadrilateral Theorem (1878):
+    Exact Gaussian-integer `Z[i]` proof of Van Aubel's Quadrilateral Theorem (1878) and
+    Thébault's First Theorem:
     for ANY quadrilateral `Q₁, Q₂, Q₃, Q₄ ∈ Z[i]` with external square centers (scaled by `2`)
     `M_k = (1+i) Q_k + (1-i) Q_{k+1}`:
     (i) `M₁ - M₃ = -i*(M₂ - M₄)` (proving `‖M₁ - M₃‖² = ‖M₂ - M₄‖²` AND `(M₁ - M₃) ⊥ (M₂ - M₄)`);
-    (ii) Exact centroid conservation `M₁ + M₂ + M₃ + M₄ = 2*(Q₁ + Q₂ + Q₃ + Q₄)`. -/
+    (ii) Exact centroid conservation `M₁ + M₂ + M₃ + M₄ = 2*(Q₁ + Q₂ + Q₃ + Q₄)`;
+    (iii) **Thébault's First Theorem**: whenever `Q₄ = Q₁ + Q₃ - Q₂` (parallelogram), the four
+          square centers `M₁, M₂, M₃, M₄` form an exact square (`M₄ - M₁ = i*(M₂ - M₁)` and
+          `M₃ - M₂ = M₄ - M₁`). -/
 theorem van_aubel_quadrilateral_orthogonality_and_thebault_midpoint
     (x1 y1 x2 y2 x3 y3 x4 y4 : Int) :
     let Q1 := (x1, y1); let Q2 := (x2, y2); let Q3 := (x3, y3); let Q4 := (x4, y4);
@@ -1030,12 +1109,20 @@ theorem van_aubel_quadrilateral_orthogonality_and_thebault_midpoint
     let M3 := cAdd (cMul ip Q3) (cMul im Q4);
     let M4 := cAdd (cMul ip Q4) (cMul im Q1);
     let d13 := cSub M1 M3; let d24 := cSub M2 M4;
+    let P4 := cSub (cAdd Q1 Q3) Q2;
+    let T3 := cAdd (cMul ip Q3) (cMul im P4);
+    let T4 := cAdd (cMul ip P4) (cMul im Q1);
     cAdd d13 (cMul ii d24) = (0, 0) ∧
     cNorm2 d13 = cNorm2 d24 ∧
     d13.1 * d24.1 + d13.2 * d24.2 = 0 ∧
-    cAdd (cAdd M1 M2) (cAdd M3 M4) = cScale 2 (cAdd (cAdd Q1 Q2) (cAdd Q3 Q4)) := by
+    cAdd (cAdd M1 M2) (cAdd M3 M4) = cScale 2 (cAdd (cAdd Q1 Q2) (cAdd Q3 Q4)) ∧
+    cSub T4 M1 = cMul ii (cSub M2 M1) ∧
+    cSub T3 M2 = cSub T4 M1 := by
   dsimp only [cAdd, cSub, cMul, cNorm2, cScale]
-  refine ⟨Prod.ext (by grind) (by grind), by grind, by grind, Prod.ext (by grind) (by grind)⟩
+  refine ⟨Prod.ext (by grind) (by grind), by grind, by grind,
+          Prod.ext (by grind) (by grind),
+          Prod.ext (by grind) (by grind),
+          Prod.ext (by grind) (by grind)⟩
 
 /-! ## Section 6: Simson–Wallace Pedal Line, Heron–Bretschneider–Brahmagupta, Erdős–Mordell, Stewart & Leibniz -/
 

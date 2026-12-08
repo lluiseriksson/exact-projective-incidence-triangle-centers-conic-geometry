@@ -8,7 +8,8 @@ Outputs verbatim TikZ/pgfplots coordinate lists for:
   Panel B: Normalized triangle-center invariants along isosceles triangles of circumradius R=1
            and apex angle theta in [10, 150] degrees:
            Feuerbach distance 2*NI/R = 1 - 2*r/R, Euler distance OI/R = sqrt(1 - 2*r/R),
-           Brocard ratio omega/30deg, and Fermat-Torricelli total length L/(3*R).
+           Brocard ratio omega/30deg, and outer Torricelli chord L/(3*R) (coinciding with the
+           Fermat-Torricelli minimal distance sum for theta <= 120 deg).
 """
 from __future__ import annotations
 
@@ -61,7 +62,8 @@ def main() -> None:
     # Area: Delta = (1/2)*b*c*sin(theta) = 2*cos^2(theta/2)*sin(theta)
     # Inradius: r = Delta / s, Feuerbach gap 2*NI/R = 1 - 2*r, Euler OI/R = sqrt(1 - 2*r)
     # Brocard cot(omega) = (a^2 + 2*b^2)/(4*Delta), ratio = omega / (pi/6)
-    # Fermat-Torricelli total distance L/(3R) = sqrt((a^2 + 2*b^2)/2 + 2*sqrt(3)*Delta) / 3
+    # Outer Torricelli chord L/(3R) = sqrt((a^2 + 2*b^2)/2 + 2*sqrt(3)*Delta) / 3
+    # (coincides with min_P(PA+PB+PC)/(3R) for theta <= 120 deg; for theta > 120 deg, min is 2*b/(3R) at A)
     thetas = [10 + 5 * k for k in range(29)]  # 10, 15, ..., 150 degrees
     fe_pts, oi_pts, br_pts, ft_pts = [], [], [], []
     for deg in thetas:

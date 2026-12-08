@@ -57,7 +57,7 @@ This work develops a single, self-contained, zero-division algebraic architectur
 
 \section{Projective Incidence, Harmonic Bundles, and Classical Hexagrams}\label{sec:proj}
 
-Working in homogeneous coordinates $\mathbb{P}^2$ with exact cross product $u \times v$ and determinant $\det_3(u,v,w)$, incidence and concurrency become universal polynomial identities over $\mathbb{Z}$.
+Working in homogeneous coordinates $\mathbb{P}^2$ with exact cross product $u \times v$ and determinant $\det_3(u,v,w)$, incidence and concurrency become universal polynomial identities over $\mathbb{Z}$ (hence over any commutative ring). Geometric translations to $\mathbb{P}^2(k)$ over a field $k$ assume the standard non-degeneracy conditions that cross products represent nonzero homogeneous vectors, and in Theorems~\ref{thm:pappus}--\ref{thm:desargues} canonical projective frames are without loss of generality over any field for distinct lines and non-collinear perspective triangles.
 
 \begin{theorem}[Ceva--Menelaus Concurrence, Collinearity, and Harmonic Duality]\label{thm:ceva}
 \textup{(\codetbl{ceva_menelaus_barycentric_concurrence_and_collinearity})} For arbitrary $p_1,q_1,p_2,q_2,p_3,q_3 \in \mathbb{Z}$ defining cevian feet $D=(0,q_1,p_1)$, $E=(p_2,0,q_2)$, $F=(q_3,p_3,0)$ and cevians $AD=(0,p_1,-q_1)$, $BE=(-q_2,0,p_2)$, $CF=(p_3,-q_3,0)$~\cite{Ceva1678}:
@@ -65,7 +65,7 @@ Working in homogeneous coordinates $\mathbb{P}^2$ with exact cross product $u \t
 \det_3(AD,BE,CF) &= p_1p_2p_3 - q_1q_2q_3 \quad (=0 \iff p_1p_2p_3 = q_1q_2q_3),\\
 \det_3(D,E,F) &= p_1p_2p_3 + q_1q_2q_3 \quad (=0 \iff p_1p_2p_3 = -q_1q_2q_3).
 \end{align*}
-Moreover, the intersection $F' = (D \times E) \times (0,0,1) = (p_1p_2, -q_1q_2, 0)$ satisfies $\det_3(D,E,F') = 0$ identically (the Menelaus harmonic conjugate of $F$ on $AB$).
+Moreover, the intersection $F' = (D \times E) \times (0,0,1) = (p_1p_2, -q_1q_2, 0)$ satisfies $\det_3(D,E,F') = 0$ identically; whenever Ceva's concurrency relation $p_1p_2p_3 = q_1q_2q_3$ holds (with $q_1q_2p_3 \neq 0$), $F' = (q_3 : -p_3 : 0)$ is the exact harmonic conjugate of $F$ on $AB$.
 \end{theorem}
 
 \begin{theorem}[Pappus Hexagon Projective Collinearity]\label{thm:pappus}
@@ -99,19 +99,23 @@ Hence whenever $\|A\|^2 = \|B\|^2 = \|C\|^2 = R^2$, Sylvester's identity $\|O-H\
 \end{theorem}
 
 \begin{theorem}[Nine-Point Circle Membership of All Nine Classical Points]\label{thm:ninept}
-\textup{(\codetbl{nine_point_circle_all_nine_points_exact_radius})} On the rational circumcircle of radius $R = D_1D_2D_3$ ($D_k = 1+u_k^2$), with $A=((1-u_1^2)D_2D_3, 2u_1 D_2D_3)$ and cyclically $B,C$, the cleared nine-point condition $\|2X - H\|^2 = R^2$ holds identically for every side midpoint $M_a = (B+C)/2$, every Euler midpoint $E_a = (A+H)/2$, and every cleared altitude foot $H_a = a^2 B + \langle A-B, C-B\rangle(C-B)$, which simultaneously satisfies $(H_a - a^2 A)\perp(C-B)$ and $\|2H_a - a^2 H\|^2 = a^4 R^2$.
+\textup{(\codetbl{nine_point_circle_all_nine_points_exact_radius})} On the rational circumcircle of radius $R = D_1D_2D_3$ ($D_1=1+u^2$, $D_2=1+v^2$, $D_3=1+w^2$), with $A=((1-u^2)D_2D_3, 2u D_2D_3)$ and cyclically $B,C$, the cleared nine-point condition $\|2X - H\|^2 = R^2$ holds identically for the side midpoint $M_a = (B+C)/2$, the Euler midpoint $E_a = (A+H)/2$, and the cleared altitude foot $H_a = a^2 B + \langle A-B, C-B\rangle(C-B)$, which simultaneously satisfies $(H_a - a^2 A)\perp(C-B)$ and $\|2H_a - a^2 H\|^2 = a^4 R^2$ (and cyclically for $B,C$ by symmetry).
 \end{theorem}
 
 \begin{theorem}[Pythagorean-Triple Feuerbach Tangency for Incircle and Excircles]\label{thm:feuerbach}
-\textup{(\codetbl{feuerbach_nine_point_incircle_and_excircle_tangency})} Place the unit incircle at $I=(0,0)$ ($r=1$) with tangency points at rational parameters $t_1,t_2,t_3 \in \mathbb{Z}$, elementary symmetric polynomials $e_1 = \sum t_i$, $e_2 = \sum t_it_j$, $e_3 = t_1t_2t_3$, and cleared denominator $D = (1+t_1t_2)(1+t_2t_3)(1+t_3t_1) = 1 + e_2 + e_1e_3 + e_3^2$. With cleared vertices $A_{\mathrm{cl}} = ((1-t_2t_3)d_{12}d_{31}, (t_2+t_3)d_{12}d_{31})$ (cyclically $B_{\mathrm{cl}}, C_{\mathrm{cl}}$), cleared circumcenter $(O_{x4}, O_{y4}) = 4DO$, signed cleared circumradius $R_4 = -(1+t_1^2)(1+t_2^2)(1+t_3^2)$, cleared nine-point center $(N_{x8}, N_{y8}) = 4(A_{\mathrm{cl}}+B_{\mathrm{cl}}+C_{\mathrm{cl}}) - O_4$, and cleared $A$-excircle $I_{a,\mathrm{cl}} = (-(1+t_1^2)(t_2t_3-1)d_{23},\, (1+t_1^2)(t_2+t_3)d_{23})$, $r_{a,\mathrm{cl}} = -(t_1-t_2)(t_1-t_3)d_{23}$:
+\textup{(\codetbl{feuerbach_nine_point_incircle_and_excircle_tangency})} Place the unit incircle at $I=(0,0)$ ($r=1$) with tangency points at rational parameters $t_1,t_2,t_3 \in \mathbb{Z}$, elementary symmetric polynomials $e_1 = \sum t_i$, $e_2 = \sum t_it_j$, $e_3 = t_1t_2t_3$, pairwise factors $d_{ij} = 1+t_it_j$, and cleared denominator $D = d_{12}d_{23}d_{31} = 1 + e_2 + e_1e_3 + e_3^2$ (in the geometric regime $D < 0$, $R = R_4/(4D) > 0$ and $I=(0,0)$ is the true incenter). With cleared vertices $A_{\mathrm{cl}} = ((1-t_2t_3)d_{12}d_{31}, (t_2+t_3)d_{12}d_{31})$ (cyclically $B_{\mathrm{cl}}, C_{\mathrm{cl}}$), symmetric cleared circumcenter
+\[
+O_{x4} = 3 - 3e_3^2 + e_1^2 - 2e_2 - e_2^2 + 2e_1e_3, \qquad O_{y4} = 2(e_1 + e_1e_2 + e_2e_3 - 3e_3),
+\]
+signed cleared circumradius $R_4 = -(1+t_1^2)(1+t_2^2)(1+t_3^2)$, cleared nine-point center $(N_{x8}, N_{y8}) = 4(A_{\mathrm{cl}}+B_{\mathrm{cl}}+C_{\mathrm{cl}}) - O_4$, and cleared $A$-excircle $I_{a,\mathrm{cl}} = (-(1+t_1^2)(t_2t_3-1)d_{23},\, (1+t_1^2)(t_2+t_3)d_{23})$, $r_{a,\mathrm{cl}} = -(t_1-t_2)(t_1-t_3)d_{23}$:
 \begin{enumerate}
-  \item $O_4$ lies at distance $|R_4|$ from $4A_{\mathrm{cl}}$ and satisfies Euler's identity $O_{x4}^2 + O_{y4}^2 = R_4^2 - 8DR_4$ (i.e.\ $OI^2 = R^2 - 2Rr$).
+  \item $O_4$ is equidistant from all three cleared vertices ($\|O_4 - 4A_{\mathrm{cl}}\|^2 = \|O_4 - 4B_{\mathrm{cl}}\|^2 = \|O_4 - 4C_{\mathrm{cl}}\|^2 = R_4^2$) and satisfies Euler's identity $O_{x4}^2 + O_{y4}^2 = R_4^2 - 8DR_4$ (i.e.\ $OI^2 = R^2 - 2Rr$).
   \item Setting $P_e = e_1 + 3e_3$ and $Q_e = 3 + e_2$, the nine-point center and Feuerbach gap satisfy
   \[
   N_{x8} = Q_e^2 - P_e^2, \qquad N_{y8} = 2P_e Q_e, \qquad R_4 - 8D = -(P_e^2 + Q_e^2),
   \]
   reducing Feuerbach's internal tangency $\|N-I\|^2 = (R/2 - 1)^2$ ($N_{x8}^2 + N_{y8}^2 = (R_4 - 8D)^2$) identically to Euclid's Pythagorean identity~\cite{Feuerbach1822}.
-  \item For the $A$-excircle (and cyclically $B,C$), Euler's excircle law $\|O_4 - 4I_{a,\mathrm{cl}}\|^2 = R_4^2 + 8R_4 r_{a,\mathrm{cl}}$ and Feuerbach's external tangency $\|N_8 - 8I_{a,\mathrm{cl}}\|^2 = (R_4 + 8r_{a,\mathrm{cl}})^2$ hold identically (the latter collapsing to the dual Pythagorean pair $P_a = 3t_1-t_2-t_3+t_1t_2t_3$, $Q_a = 1-t_1t_2-t_1t_3+3t_2t_3$).
+  \item The cleared $A$-excircle satisfies all three sideline tangency equations $(1-t_1^2)I_{ax}+2t_1 I_{ay}-(1+t_1^2)D = +(1+t_1^2)r_{a,\mathrm{cl}}$ and $(1-t_k^2)I_{ax}+2t_k I_{ay}-(1+t_k^2)D = -(1+t_k^2)r_{a,\mathrm{cl}}$ ($k=2,3$), Euler's excircle law $\|O_4 - 4I_{a,\mathrm{cl}}\|^2 = R_4^2 + 8R_4 r_{a,\mathrm{cl}}$, and Feuerbach's external tangency $\|N_8 - 8I_{a,\mathrm{cl}}\|^2 = (R_4 + 8r_{a,\mathrm{cl}})^2$ (collapsing to the dual Pythagorean pair $P_a = 3t_1-t_2-t_3+t_1t_2t_3$, $Q_a = 1-t_1t_2-t_1t_3+3t_2t_3$; cyclically for $B,C$).
 \end{enumerate}
 \end{theorem}
 
@@ -131,7 +135,7 @@ Hence whenever $\|A\|^2 = \|B\|^2 = \|C\|^2 = R^2$, Sylvester's identity $\|O-H\
 \section{Lemoine Symmedian, Brocard Geometry, Steiner--Marden, and Kiepert}\label{sec:brocard}
 
 \begin{theorem}[Lemoine Symmedian $L^2$ Distance Minimizer]\label{thm:lemoine}
-\textup{(\codetbl{lemoine_symmedian_point_l2_minimizer_and_cosine_circle})} For all $a,b,c,d_a,d_b,d_c \in \mathbb{Z}$,
+\textup{(\codetbl{lemoine_symmedian_point_l2_minimizer_sos})} For all $a,b,c,d_a,d_b,d_c \in \mathbb{Z}$,
 \[
 (a^2+b^2+c^2)(d_a^2+d_b^2+d_c^2) - (ad_a+bd_b+cd_c)^2 = (ad_b-bd_a)^2 + (bd_c-cd_b)^2 + (cd_a-ad_c)^2 \ge 0,
 \]
@@ -143,7 +147,7 @@ with equality iff $ad_b=bd_a$, $bd_c=cd_b$, and $cd_a=ad_c$, certifying that the
 \[
 (a^2+b^2+c^2)^2 - 3H_{16} = 2\bigl((a^2-b^2)^2 + (b^2-c^2)^2 + (c^2-a^2)^2\bigr) \ge 0,
 \]
-certifying $\cot^2\omega \ge 3$ ($\omega \le 30^\circ$~\cite{Weitzenbock1919}) with equality iff $a^2=b^2=c^2$. Moreover, the Brocard points $\Omega_1 = (c^2a^2 : a^2b^2 : b^2c^2)$ and $\Omega_2 = (a^2b^2 : b^2c^2 : c^2a^2)$ satisfy $\Omega_{1,i}\Omega_{2,i} = s_i^2(a^2b^2c^2)$ (exact isogonal conjugacy).
+certifying $\cot^2\omega \ge 3$ ($\omega \le 30^\circ$~\cite{Weitzenbock1919}) with equality iff $a^2=b^2=c^2$. Moreover, setting $(s_1,s_2,s_3) = (a,b,c)$, the Brocard points $\Omega_1 = (c^2a^2 : a^2b^2 : b^2c^2)$ and $\Omega_2 = (a^2b^2 : b^2c^2 : c^2a^2)$ satisfy $\Omega_{1,i}\Omega_{2,i} = s_i^2(a^2b^2c^2)$ for $i=1,2,3$ (exact isogonal conjugacy).
 \end{theorem}
 
 \begin{theorem}[Steiner Circumellipse/Inellipse Homothety and Marden--Siebeck Identity]\label{thm:steiner}
@@ -171,19 +175,19 @@ Representing Eisenstein integers $\mathbb{Z}[\omega]$ ($\omega^2+\omega+1=0$) as
 \end{theorem}
 
 \begin{theorem}[Napoleon Outer/Inner Equilateral Triangles and Area Difference]\label{thm:napoleon}
-\textup{(\codetbl{napoleon_outer_inner_equilateral_and_area_difference})} For arbitrary $A,B,C\in\mathbb{Z}[\omega]$, the scaled outer centroids $N_1 = (1-\omega)B + (1-\omega^2)C$ (cyclically $N_2,N_3$) and inner centroids $M_1 = (1-\omega^2)B + (1-\omega)C$ (cyclically $M_2,M_3$) satisfy $N_1 + \omega^2 N_2 + \omega N_3 = 0$, $M_1 + \omega M_2 + \omega^2 M_3 = 0$, $N_1+N_2+N_3 = M_1+M_2+M_3 = 3(A+B+C)$, and $N_\omega(N_1-N_2) - N_\omega(M_1-M_2) = -9\det_\omega(A,B,C)$ (certifying $\mathrm{Area}(\triangle_{\mathrm{out}}) - \mathrm{Area}(\triangle_{\mathrm{in}}) = \mathrm{Area}(\triangle ABC)$ up to orientation~\cite{CoxeterGreitzer1967}).
+\textup{(\codetbl{napoleon_outer_inner_equilateral_and_area_difference})} For arbitrary $A,B,C\in\mathbb{Z}[\omega]$ (aligned with counterclockwise orientation $\det_\omega(A,B,C) > 0$ under $\omega = e^{2\pi i/3}$), the scaled outer centroids $N_1 = (1-\omega^2)B + (1-\omega)C$ (cyclically $N_2,N_3$) and inner centroids $M_1 = (1-\omega)B + (1-\omega^2)C$ (cyclically $M_2,M_3$) satisfy $N_1 + \omega N_2 + \omega^2 N_3 = 0$, $M_1 + \omega^2 M_2 + \omega M_3 = 0$, $N_1+N_2+N_3 = M_1+M_2+M_3 = 3(A+B+C)$, and $N_\omega(N_1-N_2) - N_\omega(M_1-M_2) = +9\det_\omega(A,B,C)$ (certifying $\mathrm{Area}(\triangle_{\mathrm{out}}) - \mathrm{Area}(\triangle_{\mathrm{in}}) = \mathrm{Area}(\triangle ABC)$ for positively oriented triangles~\cite{CoxeterGreitzer1967}).
 \end{theorem}
 
-\begin{theorem}[Fermat--Torricelli $120^\circ$ Rotation and Length Quartic]\label{thm:fermat}
-\textup{(\codetbl{fermat_torricelli_exact_distance_quartic_and_concurrence})} For outer equilateral apexes $A' = -\omega B - \omega^2 C$, $B' = -\omega C - \omega^2 A$, $C' = -\omega A - \omega^2 B$ in $\mathbb{Z}[\omega]$, we have $\omega^2(A-A') = B-B'$, $\omega(A-A') = C-C'$, equal squared lengths $L^2 = N_\omega(A-A') = N_\omega(B-B') = N_\omega(C-C')$, $2L^2 = a^2+b^2+c^2 - 3\det_\omega$, and the exact quartic $(2L^2 - (a^2+b^2+c^2))^2 = 3\bigl(2(a^2b^2+b^2c^2+c^2a^2) - (a^4+b^4+c^4)\bigr) = 48\Delta^2$.
+\begin{theorem}[Fermat--Torricelli $120^\circ$ Rotation, Length Quartic, and Concurrence]\label{thm:fermat}
+\textup{(\codetbl{fermat_torricelli_exact_distance_quartic_and_concurrence})} For outer equilateral apexes $A' = -\omega^2 B - \omega C$, $B' = -\omega^2 C - \omega A$, $C' = -\omega^2 A - \omega B$ in $\mathbb{Z}[\omega]$ (aligned with $\det_\omega(A,B,C) > 0$ under $\omega = e^{2\pi i/3}$), we have $\omega(A-A') = B-B'$, $\omega^2(A-A') = C-C'$, equal squared outer Torricelli chord lengths $L^2 = N_\omega(A-A') = N_\omega(B-B') = N_\omega(C-C')$, $2L^2 = a^2+b^2+c^2 + 3\det_\omega$, the exact quartic $(2L^2 - (a^2+b^2+c^2))^2 = 3\bigl(2(a^2b^2+b^2c^2+c^2a^2) - (a^4+b^4+c^4)\bigr) = 48\Delta^2$, and exact projective concurrence of lines $AA', BB', CC'$ via $\det_3(L_{AA'}, L_{BB'}, L_{CC'}) = 0$.
 \end{theorem}
 
-\begin{theorem}[Viviani Planar Partition and All-$d$ Regular-Simplex Conservation]\label{thm:viviani}
-\textup{(\codetbl{viviani_equilateral_and_all_d_simplex_altitude_law})} For arbitrary planar $P,A,B,C\in\mathbb{Z}^2$, signed areas satisfy $[PBC]+[PCA]+[PAB]=[ABC]$ identically. In any dimension $n\in\mathbb{N}$, for $A_0\neq 0$ and any sequence $d:\mathbb{N}\to\mathbb{Z}$, $\sum_{i=0}^{n-1} A_0 d_i = A_0\sum_{i=0}^{n-1} d_i$, so $\sum_{i=0}^{n-1} A_0 d_i = A_0 H \implies \sum_{i=0}^{n-1} d_i = H$.
+\begin{theorem}[Viviani Planar Partition and All-$n$ Volume-Cancellation Step]\label{thm:viviani}
+\textup{(\codetbl{viviani_equilateral_and_all_d_simplex_altitude_law})} For arbitrary planar $P,A,B,C\in\mathbb{Z}^2$, signed areas satisfy $[PBC]+[PCA]+[PAB]=[ABC]$ identically (yielding $d_a+d_b+d_c = h$ for an equilateral triangle). For any facet count $n\in\mathbb{N}$, $A_0\neq 0$, and sequence $d:\mathbb{N}\to\mathbb{Z}$, $\sum_{i=0}^{n-1} A_0 d_i = A_0\sum_{i=0}^{n-1} d_i$, certifying the algebraic volume-factorization cancellation $\sum_{i=0}^{n-1} A_0 d_i = A_0 H \implies \sum_{i=0}^{n-1} d_i = H$ (taking the equal-facet simplex volume partition as input).
 \end{theorem}
 
-\begin{theorem}[Van~Aubel Quadrilateral Orthogonality and Centroid Conservation]\label{thm:vanaubel}
-\textup{(\codetbl{van_aubel_quadrilateral_orthogonality_and_thebault_midpoint})} For any quadrilateral $Q_1,Q_2,Q_3,Q_4\in\mathbb{Z}[i]$ with scaled external square centers $M_k = (1+i)Q_k + (1-i)Q_{k+1}$~\cite{VanAubel1878}, $(M_1-M_3) + i(M_2-M_4) = 0$, certifying $\|M_1-M_3\|^2 = \|M_2-M_4\|^2$ and $(M_1-M_3)\perp(M_2-M_4)$, alongside $M_1+M_2+M_3+M_4 = 2(Q_1+Q_2+Q_3+Q_4)$.
+\begin{theorem}[Van~Aubel Quadrilateral Orthogonality and Th\'ebault's First Theorem]\label{thm:vanaubel}
+\textup{(\codetbl{van_aubel_quadrilateral_orthogonality_and_thebault_midpoint})} For any quadrilateral $Q_1,Q_2,Q_3,Q_4\in\mathbb{Z}[i]$ with scaled external square centers $M_k = (1+i)Q_k + (1-i)Q_{k+1}$~\cite{VanAubel1878}, $(M_1-M_3) + i(M_2-M_4) = 0$, certifying $\|M_1-M_3\|^2 = \|M_2-M_4\|^2$ and $(M_1-M_3)\perp(M_2-M_4)$, alongside $M_1+M_2+M_3+M_4 = 2(Q_1+Q_2+Q_3+Q_4)$. Moreover, for any parallelogram $P_4 = Q_1 + Q_3 - Q_2$, the four external square centers $M_1, M_2, T_3, T_4$ form an exact square: $T_4 - M_1 = i(M_2 - M_1)$ and $T_3 - M_2 = T_4 - M_1$ (Th\'ebault's First Theorem).
 \end{theorem}
 
 \section{Simson--Wallace, Bretschneider--Brahmagupta, Erd\H{o}s--Mordell, and Leibniz}\label{sec:metric}
@@ -205,7 +209,7 @@ and for any planar quadrilateral $(x_1,y_1),\dots,(x_4,y_4)\in\mathbb{Z}^2$ with
 \[
 a^2b^2c^2\|P\|^2 - \bigl(b^2\cdot 2[PAB] + c^2\cdot 2[PAC]\bigr)^2 = \bigl(\|B\|^2\langle C,P\rangle - \|C\|^2\langle B,P\rangle\bigr)^2 \ge 0,
 \]
-with equality iff $\|B\|^2\langle C,P\rangle = \|C\|^2\langle B,P\rangle$ ($P\in AO$). Moreover, for any $a,b,c>0$ and $r_1,r_2,r_3\ge 0$ obeying $aR_1 \ge br_3+cr_2$, $bR_2 \ge cr_1+ar_3$, $cR_3 \ge ar_2+br_1$, the exact decomposition
+with equality iff $\|B\|^2\langle C,P\rangle = \|C\|^2\langle B,P\rangle$ ($P\in AO$)~\cite{Bankoff1958}. When $(A,B,C)$ is positively oriented and $P$ lies in the closed triangle $\triangle ABC$, the signed areas $2[PAB]=cr_3\ge 0$, $2[PAC]=br_2\ge 0$, $2[PBC]=ar_1\ge 0$ are non-negative, so taking real square roots yields Kazarinoff's three bounds $aR_1 \ge br_3+cr_2$, $bR_2 \ge cr_1+ar_3$, $cR_3 \ge ar_2+br_1$~\cite{Kazarinoff1957}. Independently, for any $a,b,c>0$, $r_1,r_2,r_3\ge 0$, and $R_1,R_2,R_3$ obeying these three bounds, the exact decomposition
 \begin{align*}
 &abc\bigl(R_1+R_2+R_3 - 2(r_1+r_2+r_3)\bigr) \\
 &\quad = bc(aR_1-br_3-cr_2) + ca(bR_2-cr_1-ar_3) + ab(cR_3-ar_2-br_1) \\
@@ -304,7 +308,7 @@ Furthermore, on the rational circumcircle $(u,v,w)$ of radius $R=(1+u^2)(1+v^2)(
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
-\caption{High-precision diagnostic curves computed verbatim by \texttt{compute\_fig1\_coords.py} (35-digit \texttt{mpmath}). \textbf{Panel~A:} Blundon--Gerretsen triangle feasibility lens in $(R/r, s/r)$ space (Theorem~\ref{thm:blundon}), pinching to the unique equilateral cusp $(2, 3\sqrt{3}) \approx (2, 5.1962)$ and enveloped cleanly by Gerretsen's lower and upper bounds. \textbf{Panel~B:} Simultaneous equilateral extremality at $\theta = 60^\circ$ along isosceles triangles of unit circumradius $R=1$: Feuerbach gap $2NI/R = 1-2r/R$ and Euler distance $OI/R = \sqrt{1-2r/R}$ vanish uniquely at $\theta=60^\circ$, while the Brocard ratio $\omega/30^\circ$ (Theorem~\ref{thm:brocard}) and Fermat--Torricelli length $L/(3R)$ (Theorem~\ref{thm:fermat}) peak simultaneously at $1.0$.}
+\caption{High-precision diagnostic curves computed verbatim by \texttt{compute\_fig1\_coords.py} (35-digit \texttt{mpmath}). \textbf{Panel~A:} Blundon's sharp feasibility lens~\cite{Blundon1965} in $(R/r, s/r)$ space, pinching to the unique equilateral cusp $(2, 3\sqrt{3}) \approx (2, 5.1962)$ and enveloped cleanly by Gerretsen's lower and upper bounds (Theorem~\ref{thm:blundon}). \textbf{Panel~B:} Simultaneous equilateral extremality at $\theta = 60^\circ$ along isosceles triangles of unit circumradius $R=1$: Feuerbach gap $2NI/R = 1-2r/R$ and Euler distance $OI/R = \sqrt{1-2r/R}$ vanish uniquely at $\theta=60^\circ$, while the Brocard ratio $\omega/30^\circ$ (Theorem~\ref{thm:brocard}) and the outer Torricelli chord $L/(3R) = \|A-A'\|/(3R)$ (Theorem~\ref{thm:fermat}, coinciding with $\min_P(PA+PB+PC)/(3R)$ for $\theta \le 120^\circ$) peak simultaneously at $1.0$.}
 \label{fig:projtri}
 \end{figure}
 \FloatBarrier
@@ -314,7 +318,7 @@ Furthermore, on the rational circumcircle $(u,v,w)$ of radius $R=(1+u^2)(1+v^2)(
 All 26 theorems are verified in standalone zero-Mathlib Lean~4.36.0 (\code{lean/ProjectiveTriangleConicGeometry.lean}) compiled under \code{-DwarningAsError=true} and audited 1:1 in \code{lean/AuditAxioms.lean} (core axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound} only; zero \code{sorry}, zero \code{native_decide}, zero dead private lemmas). Exact symbolic and unit-test verification is provided by \code{scripts/verify_zero_float.py} and \code{tests/test_projective_triangle_geometry.py}, both enforced by a strict AST zero-float and zero-division gate banning every \code{/} and \code{/=} operator, float/complex literal, negative integer exponent, and numerical solver.
 
 \begin{remark}[Scope Boundary and Real-Extension Lifting]\label{rem:scope}
-The Lean~4.36.0 development works natively over $\mathbb{Z}$, $\mathbb{Z}[i]$ (\texttt{Int} $\times$ \texttt{Int}), and $\mathbb{Z}[\omega]$ (\texttt{Int} $\times$ \texttt{Int} with $\omega^2+\omega+1=0$) with zero Mathlib dependency. Every equality in Theorems~\ref{thm:ceva}--\ref{thm:leibniz} is a universal polynomial identity over $\mathbb{Z}$, $\mathbb{Z}[i]$, or $\mathbb{Z}[\omega]$, hence holds identically in every commutative ring (in particular $\mathbb{R}$ and $\mathbb{C}$). Every inequality, biconditional, and cancellation step in Theorems~\ref{thm:ceva}, \ref{thm:blundon}, \ref{thm:lemoine}, \ref{thm:brocard}, \ref{thm:viviani}, \ref{thm:simson}, \ref{thm:erdos}, and \ref{thm:stewart} uses purely ordered-domain and integral-domain reasoning (explicit squares, case-splitting on linear order for $\mathrm{Schur}_3$, and zero-divisor cancellation) with zero reliance on integer discreteness, hence lifts directly to any ordered field including $\mathbb{R}$. Classical geometric corollaries noted in prose invoke standard external bridge steps outside the Lean $\mathbb{Z}$-kernel: real square roots for Euclidean distances and angles (Theorems~\ref{thm:feuerbach}, \ref{thm:blundon}, \ref{thm:brocard}, \ref{thm:fermat}, \ref{thm:heron}, \ref{thm:erdos}), nonzero-denominator division for homogeneous/rational coordinates and ratios (Theorems~\ref{thm:ceva}--\ref{thm:isogonal}, \ref{thm:morley}, \ref{thm:simson}, \ref{thm:stewart}, \ref{thm:leibniz}), and identifying $\omega = e^{2\pi i/3}$ in $\mathbb{C}$ (Theorems~\ref{thm:morley}--\ref{thm:fermat}). Conversely, we do \emph{not} formalize synthetic incidence axioms of non-Desarguesian planes or transcendence/irrationality of geometric constants.
+The Lean~4.36.0 development works natively over $\mathbb{Z}$, $\mathbb{Z}[i]$ (\texttt{Int} $\times$ \texttt{Int}), and $\mathbb{Z}[\omega]$ (\texttt{Int} $\times$ \texttt{Int} with $\omega^2+\omega+1=0$) with zero Mathlib dependency. Every equality in Theorems~\ref{thm:ceva}--\ref{thm:leibniz} is a universal polynomial identity over $\mathbb{Z}$, $\mathbb{Z}[i]$, or $\mathbb{Z}[\omega]$, hence holds identically in every commutative ring (in particular $\mathbb{R}$ and $\mathbb{C}$). Every inequality, biconditional, and cancellation step in Theorems~\ref{thm:ceva}, \ref{thm:blundon}, \ref{thm:lemoine}, \ref{thm:brocard}, \ref{thm:viviani}, \ref{thm:simson}, \ref{thm:erdos}, and \ref{thm:stewart} uses purely ordered-domain and integral-domain reasoning (explicit squares, case-splitting on linear order for $\mathrm{Schur}_3$, and zero-divisor cancellation) with zero reliance on integer discreteness, hence lifts directly to any ordered field including $\mathbb{R}$. Classical geometric corollaries noted in prose invoke standard external bridge steps outside the Lean $\mathbb{Z}$-kernel: real square roots for Euclidean distances and angles (Theorems~\ref{thm:feuerbach}, \ref{thm:blundon}, \ref{thm:brocard}, \ref{thm:fermat}, \ref{thm:heron}, \ref{thm:erdos}, including interiority/positivity linking Stage~1 to Stage~2 in Theorem~\ref{thm:erdos}), nonzero-denominator division and projective frame normalization (Theorems~\ref{thm:ceva}--\ref{thm:isogonal}, \ref{thm:morley}, \ref{thm:simson}, \ref{thm:stewart}, \ref{thm:leibniz}, including $P'(z)=3(z-f_1)(z-f_2)$ over $\mathbb{C}$ in Theorem~\ref{thm:steiner} and $m=n=a/2$ in Theorem~\ref{thm:stewart}), identifying $\omega = e^{2\pi i/3}$ in $\mathbb{C}$ (Theorems~\ref{thm:morley}--\ref{thm:fermat}), and taking the $d$-simplex volume partition as input in Theorem~\ref{thm:viviani}. Conversely, we do \emph{not} formalize synthetic incidence axioms of non-Desarguesian planes or transcendence/irrationality of geometric constants.
 \end{remark}
 
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{8.2cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{4.75cm}@{}}
@@ -343,19 +347,19 @@ The Lean~4.36.0 development works natively over $\mathbb{Z}$, $\mathbb{Z}[i]$ (\
 9  & \codetbl{feuerbach_nine_point_incircle_and_excircle_tangency} & $t_1,t_2,t_3\in\mathbb{Z}$ & Pyth.\ $N$, $I$, $I_a$, Euler $OI^2$ \\
 10 & \codetbl{gergonne_nagel_spieker_collinearity_and_conjugacy} & $u,v,w\in\mathbb{Z}$ & Nagel line, Spieker, $G_e\leftrightarrow N_a$ \\
 11 & \codetbl{euler_gerretsen_and_blundon_triangle_inequalities} & $u,v,w>0$ & Euler SOS, Schur$_3$, Blundon \\
-12 & \codetbl{lemoine_symmedian_point_l2_minimizer_and_cosine_circle} & $\mathbb{Z}^6$ & Lemoine $L^2$ SOS + iff \\
+12 & \codetbl{lemoine_symmedian_point_l2_minimizer_sos} & $\mathbb{Z}^6$ & Lemoine $L^2$ SOS + iff \\
 13 & \codetbl{brocard_angle_weitzenbock_sos_and_brocard_points} & $a,b,c\in\mathbb{Z}$ & $\cot^2\omega\ge 3$ + $\Omega_1\leftrightarrow\Omega_2$ \\
 14 & \codetbl{steiner_circumellipse_inellipse_and_marden_derivative} & $\mathbb{Z}^3\times\mathbb{Z}[i]^3$ & $-1/2$-hom., $4P'(m_{12})$ \\
 15 & \codetbl{isogonal_and_isotomic_conjugate_involutions_and_circumcircle} & $\mathbb{Z}^9$ & $I_g^2$, $I_t^2$, $O\leftrightarrow H$, $\ell_\infty$ \\
 16 & \codetbl{kiepert_rectangular_hyperbola_and_orthocenter_locus} & $a,b,c,t\in\mathbb{Z}$ & $A,B,C,G,H$, all $K(t)$ \\
 17 & \codetbl{connes_morley_algebraic_trisector_ring_identity} & $\mathbb{Z}[\omega]^5$ & $f_k^3$ closure, $P+\omega Q+\omega^2 R=0$ \\
 18 & \codetbl{napoleon_outer_inner_equilateral_and_area_difference} & $\mathbb{Z}[\omega]^3$ & Outer/inner eq., $\Delta$ area \\
-19 & \codetbl{fermat_torricelli_exact_distance_quartic_and_concurrence} & $\mathbb{Z}[\omega]^3$ & $120^\circ$ rot., $48\Delta^2$ quartic \\
-20 & \codetbl{viviani_equilateral_and_all_d_simplex_altitude_law} & $\forall n\in\mathbb{N}$ & Area sum + all-$d$ simplex \\
-21 & \codetbl{van_aubel_quadrilateral_orthogonality_and_thebault_midpoint} & $\mathbb{Z}[i]^4$ & $d_{13}+id_{24}=0$, centroid \\
+19 & \codetbl{fermat_torricelli_exact_distance_quartic_and_concurrence} & $\mathbb{Z}[\omega]^3$ & $120^\circ$ rot., $48\Delta^2$, $\det_3=0$ \\
+20 & \codetbl{viviani_equilateral_and_all_d_simplex_altitude_law} & $\forall n\in\mathbb{N}$ & Area sum + $A_0\neq 0$ cancel \\
+21 & \codetbl{van_aubel_quadrilateral_orthogonality_and_thebault_midpoint} & $\mathbb{Z}[i]^4$ & Van~Aubel + Th\'ebault sq. \\
 22 & \codetbl{simson_wallace_pedal_line_and_nine_point_midpoint} & $t_1,t_2,t_3,t_p\in\mathbb{Z}$ & Pedal line + $(P+H)/2\in N_9$ \\
 23 & \codetbl{heron_bretschneider_and_brahmagupta_area_tower} & $\mathbb{Z}^{14}$ & $4(pq-ac-bd)(pq+ac+bd)$ \\
-24 & \codetbl{erdos_mordell_single_square_bankoff_and_amgm_sos} & $\mathbb{Z}^{15}$ & Single-sq.\ Bankoff + AM--GM \\
+24 & \codetbl{erdos_mordell_single_square_bankoff_and_amgm_sos} & $\mathbb{Z}^{15}$ ($a,b,c>0$, $r_k\ge 0$) & Single-sq.\ Bankoff + AM--GM \\
 25 & \codetbl{stewart_median_and_angle_bisector_length_tower} & $\mathbb{Z}^8$ & Stewart, medians, bisector \\
 26 & \codetbl{all_d_leibniz_barycentric_inertia_and_circumradius_law} & $\forall d\in\mathbb{N}$ & All-$d$ Leibniz + $4(2\Delta)^2R^2$ \\
 \end{longtable}

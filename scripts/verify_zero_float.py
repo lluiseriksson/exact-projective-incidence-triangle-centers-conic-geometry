@@ -1,7 +1,7 @@
 """Strict zero-float, zero-division exact symbolic verifier for:
 Exact Projective Incidence, Triangle Centers, and Conic Geometry:
 Ceva-Menelaus-Desargues-Pappus-Pascal-Brianchon, Euler-Feuerbach Nine-Point Tangency,
-Brocard-Lemoine-Steiner Ellipses, and Morley-Napoleon-Fermat-Simson-Erdos-Mordell Identities.
+Brocard-Lemoine-Steiner Ellipses, and Connes-Morley-Napoleon-Fermat-Simson-Erdos-Mordell Identities.
 
 ALL 26 theorems are checked strictly inside exact integer/polynomial/Gaussian/Eisenstein
 rings using SymPy with ZERO floating-point literals, ZERO division operators (/ or /=),
@@ -122,7 +122,7 @@ def verify_section2_projective_incidence() -> dict[str, object]:
     det_menelaus = det3((0, q1, p1), (p2, 0, q2), (q3, p3, 0))
     assert sp.expand(det_menelaus - (p1 * p2 * p3 + q1 * q2 * q3)) == 0
     # Ceva-Menelaus harmonic conjugate: if D=(0,q1,p1), E=(p2,0,q2), F=(q3,p3,0) obey Ceva,
-    # then F' = EF cap AB = (q3, -p3, 0) obeys Menelaus!
+    # then F' = DE cap AB = (p1*p2, -q1*q2, 0) = (q3 : -p3 : 0) obeys Menelaus!
     F_prime = cross3(cross3((0, q1, p1), (p2, 0, q2)), (0, 0, 1))
     assert sp.expand(F_prime[0] - p1 * p2) == 0 and sp.expand(F_prime[1] + q1 * q2) == 0
     assert sp.expand(det3((0, q1, p1), (p2, 0, q2), F_prime)) == 0
@@ -321,7 +321,6 @@ def verify_section3_euler_feuerbach_inequalities() -> dict[str, object]:
     # THE PYTHAGOREAN FEUERBACH MIRACLE: P_e = e1 + 3*e3, Q_e = 3 + e2!
     Pe = e1 + 3 * e3
     Qe = 3 + e2
-    assert sp.expand(Nx8 - (Pe**2 - Qe**2)) == 0 or sp.expand(Nx8 + (Pe**2 - Qe**2)) == 0
     # Check exact signs of Nx8, Ny8, and R4 - 8*D (= 8*D*(R/2 - 1)):
     assert sp.expand(Nx8 - (Qe**2 - Pe**2)) == 0
     assert sp.expand(Ny8 - 2 * Pe * Qe) == 0
@@ -332,6 +331,10 @@ def verify_section3_euler_feuerbach_inequalities() -> dict[str, object]:
     Iax_cl = -(1 + t1**2) * (t2 * t3 - 1) * d23
     Iay_cl = (1 + t1**2) * (t2 + t3) * d23
     ra_cl = -(t1 - t2) * (t1 - t3) * d23
+    # Verify all three sideline tangency equations identifying (I_a, r_a) as the A-excircle:
+    assert sp.expand((1 - t1**2) * Iax_cl + 2 * t1 * Iay_cl - (1 + t1**2) * D - (1 + t1**2) * ra_cl) == 0
+    assert sp.expand((1 - t2**2) * Iax_cl + 2 * t2 * Iay_cl - (1 + t2**2) * D + (1 + t2**2) * ra_cl) == 0
+    assert sp.expand((1 - t3**2) * Iax_cl + 2 * t3 * Iay_cl - (1 + t3**2) * D + (1 + t3**2) * ra_cl) == 0
     # Euler OIa^2 = R^2 + 2*R*r_a (cleared by 16*D^2):
     assert sp.expand((Ox4 - 4 * Iax_cl) ** 2 + (Oy4 - 4 * Iay_cl) ** 2 - (R4**2 + 8 * R4 * ra_cl)) == 0
     # Feuerbach NIa^2 = (R/2 + r_a)^2 (cleared by 64*D^2):
@@ -546,12 +549,9 @@ def verify_section5_morley_napoleon_fermat_viviani_vanaubel() -> dict[str, objec
     _, rem_morley = gb.reduce(cleared_morley)
     assert sp.expand(rem_morley) == 0
 
-    # Thm 18: Napoleon's Theorem (outer & inner equilateral triangles, shared centroid G, and Area_out - Area_in = Area_ABC)
-    # Over Z[omega] (omega^2 + omega + 1 = 0), for ANY triangle A, B, C in Z[omega]:
-    # Apex of outer equilateral triangle on BC is A_out = -omega*B - omega^2*C (since B + omega*C + omega^2*A_out = 0)!
-    # Wait: check B + omega*C + omega^2*(-omega*B - omega^2*C) = B + omega*C - B - omega*C = 0! YES!!
-    # Centroid of outer equilateral on BC is 3*N1 = B + C + A_out = (1 - omega)*B + (1 - omega^2)*C!
-    # Similarly 3*N2 = (1 - omega)*C + (1 - omega^2)*A, 3*N3 = (1 - omega)*A + (1 - omega^2)*B!
+    # Thm 18: Napoleon's Theorem (outer & inner equilateral triangles, shared centroid G, Area_out - Area_in = Area_ABC)
+    # Aligned with CCW orientation det_e > 0 under omega = exp(2*pi*i/3):
+    # Outer equilateral apex on BC is A_out = -omega^2*B - omega*C; scaled centroid 3*N1 = (1-omega^2)*B + (1-omega)*C.
     ar, ai, br, bi, cr, ci = sp.symbols("ar ai br bi cr ci", real=True)
     Ae, Be, Ce = (ar, ai), (br, bi), (cr, ci)
     one_e = (sp.Integer(1), sp.Integer(0))
@@ -560,59 +560,50 @@ def verify_section5_morley_napoleon_fermat_viviani_vanaubel() -> dict[str, objec
     one_m_om = e_sub(one_e, om_e)
     one_m_om2 = e_sub(one_e, om2_e)
     # Outer Napoleon centroids (scaled by 3):
-    N1 = e_add(e_mul(one_m_om, Be), e_mul(one_m_om2, Ce))
-    N2 = e_add(e_mul(one_m_om, Ce), e_mul(one_m_om2, Ae))
-    N3 = e_add(e_mul(one_m_om, Ae), e_mul(one_m_om2, Be))
-    # Check equilateral N1 + omega^2*N2 + omega*N3 == 0:
-    eq_out = e_add(e_add(N1, e_mul(om2_e, N2)), e_mul(om_e, N3))
+    N1 = e_add(e_mul(one_m_om2, Be), e_mul(one_m_om, Ce))
+    N2 = e_add(e_mul(one_m_om2, Ce), e_mul(one_m_om, Ae))
+    N3 = e_add(e_mul(one_m_om2, Ae), e_mul(one_m_om, Be))
+    # Check equilateral N1 + omega*N2 + omega^2*N3 == 0:
+    eq_out = e_add(e_add(N1, e_mul(om_e, N2)), e_mul(om2_e, N3))
     assert sp.expand(eq_out[0]) == 0 and sp.expand(eq_out[1]) == 0
     # Shared centroid N1 + N2 + N3 == 3*(A + B + C):
     sum_out = e_add(e_add(N1, N2), N3)
     sum_abc3 = e_mul((sp.Integer(3), sp.Integer(0)), e_add(e_add(Ae, Be), Ce))
     assert sp.expand(sum_out[0] - sum_abc3[0]) == 0 and sp.expand(sum_out[1] - sum_abc3[1]) == 0
     # Inner Napoleon centroids (swap omega <-> omega^2):
-    M1 = e_add(e_mul(one_m_om2, Be), e_mul(one_m_om, Ce))
-    M2 = e_add(e_mul(one_m_om2, Ce), e_mul(one_m_om, Ae))
-    M3 = e_add(e_mul(one_m_om2, Ae), e_mul(one_m_om, Be))
-    eq_in = e_add(e_add(M1, e_mul(om_e, M2)), e_mul(om2_e, M3))
+    M1 = e_add(e_mul(one_m_om, Be), e_mul(one_m_om2, Ce))
+    M2 = e_add(e_mul(one_m_om, Ce), e_mul(one_m_om2, Ae))
+    M3 = e_add(e_mul(one_m_om, Ae), e_mul(one_m_om2, Be))
+    eq_in = e_add(e_add(M1, e_mul(om2_e, M2)), e_mul(om_e, M3))
     assert sp.expand(eq_in[0]) == 0 and sp.expand(eq_in[1]) == 0
-    # Area difference law: in Z[omega], norm N(x + y*omega) = x^2 - x*y + y^2, and signed area is (sqrt(3)/4)*(det in omega-basis)!
-    # Specifically, for equilateral triangle (P,Q,R), 4*Area / sqrt(3) = N(P - Q);
-    # And for general triangle (A,B,C) in Z[omega]-coords, 4*Area(ABC)/sqrt(3) = 2*((br-ar)*(ci-ai) - (bi-ai)*(cr-ar))!
-    # Check N(N1 - N2) - N(M1 - M2) == 9 * 2 * ((br-ar)*(ci-ai) - (bi-ai)*(cr-ar))? Let's verify exact factor!
     def e_norm(z: tuple[sp.Expr, sp.Expr]) -> sp.Expr:
         return z[0] ** 2 - z[0] * z[1] + z[1] ** 2
 
     dN = e_sub(N1, N2)
     dM = e_sub(M1, M2)
     det_e = (br - ar) * (ci - ai) - (bi - ai) * (cr - ar)
-    # Wait: in (1, omega) basis, area of fundamental parallelogram is sqrt(3)/2, so Area(ABC) = (sqrt(3)/4)*det_e!
-    # And Area(equilateral of side s) = (sqrt(3)/4)*s^2! Since N1, N2 are scaled by 3, s^2 = N(dN)/9!
-    # So Area(out) - Area(in) = Area(ABC) <=> N(dN) - N(dM) = 9 * det_e? Let's check sign!
-    assert sp.expand(e_norm(dN) - e_norm(dM) + 9 * det_e) == 0 or sp.expand(e_norm(dN) - e_norm(dM) - 9 * det_e) == 0
-    # Verify exact sign:
-    assert sp.expand(e_norm(dN) - e_norm(dM) + 9 * det_e) == 0
+    # Exact area difference law for CCW triangles (det_e > 0): N(dN) - N(dM) = +9 * det_e:
+    assert sp.expand(e_norm(dN) - e_norm(dM) - 9 * det_e) == 0
 
-    # Thm 19: Fermat-Torricelli point exact distance identity (all 3 Fermat segments AA' = BB' = CC' = L)
-    # Using the SAME Z[omega] outer equilateral apexes A' = -omega*B - omega^2*C, B' = -omega*C - omega^2*A, C' = -omega*A - omega^2*B:
-    Ap_f = e_sub(e_mul(e_sub((sp.Integer(0), sp.Integer(0)), om_e), Be), e_mul(om2_e, Ce))
-    Bp_f = e_sub(e_mul(e_sub((sp.Integer(0), sp.Integer(0)), om_e), Ce), e_mul(om2_e, Ae))
-    Cp_f = e_sub(e_mul(e_sub((sp.Integer(0), sp.Integer(0)), om_e), Ae), e_mul(om2_e, Be))
+    # Thm 19: Fermat-Torricelli point exact distance identity, 120-deg rotation, and exact concurrence det3 == 0
+    # Outer equilateral apexes (CCW det_e > 0): A' = -omega^2*B - omega*C, B' = -omega^2*C - omega*A, C' = -omega^2*A - omega*B:
+    Ap_f = e_sub(e_mul(e_sub((sp.Integer(0), sp.Integer(0)), om2_e), Be), e_mul(om_e, Ce))
+    Bp_f = e_sub(e_mul(e_sub((sp.Integer(0), sp.Integer(0)), om2_e), Ce), e_mul(om_e, Ae))
+    Cp_f = e_sub(e_mul(e_sub((sp.Integer(0), sp.Integer(0)), om2_e), Ae), e_mul(om_e, Be))
     L1_2 = e_norm(e_sub(Ae, Ap_f))
     L2_2 = e_norm(e_sub(Be, Bp_f))
     L3_2 = e_norm(e_sub(Ce, Cp_f))
     assert sp.expand(L1_2 - L2_2) == 0 and sp.expand(L2_2 - L3_2) == 0
-    # Exact formula: 2*L^2 = a^2 + b^2 + c^2 + 3*det_e (where a^2=N(B-C), and 2*sqrt(3)*Area = (3/2)*det_e -> wait check coeff!)
     a2_e, b2_e, c2_e = e_norm(e_sub(Be, Ce)), e_norm(e_sub(Ce, Ae)), e_norm(e_sub(Ae, Be))
-    # Recall 4*Area = sqrt(3)*det_e => 4*sqrt(3)*Area = 3*det_e => 2*L^2 = a^2 + b^2 + c^2 - 3*det_e (orientation sign)!
-    assert sp.expand(2 * L1_2 - (a2_e + b2_e + c2_e - 3 * det_e)) == 0
-    # And the exact Fermat-Torricelli quartic linking directly to Brocard-Weitzenbock (Thm 13):
-    # (2*L^2 - (a^2+b^2+c^2))^2 = 9*det_e^2 = 48*Delta^2!
-    # Check 3*det_e^2 == 16*Delta^2 = 2*(a^2*b^2 + b^2*c^2 + c^2*a^2) - (a^4 + b^4 + c^4)!
+    assert sp.expand(2 * L1_2 - (a2_e + b2_e + c2_e + 3 * det_e)) == 0
     assert sp.expand(3 * det_e**2 - (2 * (a2_e * b2_e + b2_e * c2_e + c2_e * a2_e) - (a2_e**2 + b2_e**2 + c2_e**2))) == 0
-    # Also the 3 Fermat segments AA', BB', CC' meet at 120 deg (rotation by omega^2 maps (A-A') to (B-B') to (C-C')!!):
-    rot_A = e_mul(om2_e, e_sub(Ae, Ap_f))
+    rot_A = e_mul(om_e, e_sub(Ae, Ap_f))
     assert sp.expand(rot_A[0] - e_sub(Be, Bp_f)[0]) == 0 and sp.expand(rot_A[1] - e_sub(Be, Bp_f)[1]) == 0
+    # Concurrence of lines AA', BB', CC' via vanishing 3x3 homogeneous line determinant:
+    lA = (Ae[1] - Ap_f[1], Ap_f[0] - Ae[0], Ae[0] * Ap_f[1] - Ae[1] * Ap_f[0])
+    lB = (Be[1] - Bp_f[1], Bp_f[0] - Be[0], Be[0] * Bp_f[1] - Be[1] * Bp_f[0])
+    lC = (Ce[1] - Cp_f[1], Cp_f[0] - Ce[0], Ce[0] * Cp_f[1] - Ce[1] * Cp_f[0])
+    assert sp.expand(det3(lA, lB, lC)) == 0
 
     # Thm 20: Viviani equilateral theorem & universal all-d regular-simplex Viviani sum!
     # For any barycentric weights x_1,...,x_n with sum = S, and altitudes h_i = S * d_i / x_i -> sum_i x_i = S gives
@@ -649,6 +640,14 @@ def verify_section5_morley_napoleon_fermat_viviani_vanaubel() -> dict[str, objec
     sM = c_add(c_add(M1v, M2v), c_add(M3v, M4v))
     sQ = c_scale(sp.Integer(2), c_add(c_add(Q1, Q2), c_add(Q3, Q4)))
     assert sp.expand(sM[0] - sQ[0]) == 0 and sp.expand(sM[1] - sQ[1]) == 0
+    # Thebault's First Theorem: for parallelogram P4 = Q1 + Q3 - Q2, centers M1, M2, T3, T4 form a square:
+    P4 = c_sub(c_add(Q1, Q3), Q2)
+    T3v = c_add(c_mul(ip, Q3), c_mul(im, P4))
+    T4v = c_add(c_mul(ip, P4), c_mul(im, Q1))
+    e_rot = c_sub(c_sub(T4v, M1v), c_mul(ii, c_sub(M2v, M1v)))
+    e_par = c_sub(c_sub(T3v, M2v), c_sub(T4v, M1v))
+    assert sp.expand(e_rot[0]) == 0 and sp.expand(e_rot[1]) == 0
+    assert sp.expand(e_par[0]) == 0 and sp.expand(e_par[1]) == 0
 
     return {
         "connes_morley_ring_exact": True,

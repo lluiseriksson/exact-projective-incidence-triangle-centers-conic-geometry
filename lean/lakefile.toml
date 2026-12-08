@@ -1,5 +1,5 @@
 name = "ProjectiveTriangleConicGeometry"
-version = "1.0.0"
+version = "1.0.1"
 defaultTargets = ["ProjectiveTriangleConicGeometry"]
 
 [[lean_lib]]

@@ -55,4 +55,20 @@ jobs:
           set -euo pipefail
           python scripts/verify_zero_float.py
           pytest -v tests/test_projective_triangle_geometry.py
-          python scripts/compute_fig1_coords.py > /dev/null
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          out = subprocess.check_output(["python", "scripts/compute_fig1_coords.py"], text=True)
+          tex = Path("paper/main.tex").read_text(encoding="utf-8")
+          checked = 0
+          for line in out.splitlines():
+              for key in ("gerretsen_upper:", "blundon_upper:", "blundon_lower:", "gerretsen_lower:",
+                          "feuerbach_gap_2NI_R:", "euler_OI_R:", "brocard_omega_ratio:", "fermat_L_over_3R:"):
+                  if line.startswith(key):
+                      pts = line.split(":", 1)[1].strip().split()
+                      for pt in pts:
+                          assert pt in tex, f"Missing Figure 1 coordinate {pt} for {key} in paper/main.tex"
+                      checked += len(pts)
+          assert checked == 4 * 21 + 4 * 29, f"Unexpected coordinate count: {checked}"
+          print(f"FIG1_COORDS_VERBATIM_MATCH_VERIFIED ({checked} points)")
+          PY
