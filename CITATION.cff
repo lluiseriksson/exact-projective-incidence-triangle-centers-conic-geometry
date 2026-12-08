@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Exact Projective Incidence, Triangle Centers, and Conic Geometry: Ceva-Menelaus-Desargues-Pappus-Pascal-Brianchon, Euler-Feuerbach Nine-Point Tangency, Brocard-Lemoine-Steiner Ellipses, and Morley-Napoleon-Fermat-Simson-Erdos-Mordell Identities"
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+date-released: "2026-12-08"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/lluiseriksson/exact-projective-incidence-triangle-centers-conic-geometry"
+keywords:
+  - Ceva theorem
+  - Menelaus theorem
+  - Desargues theorem
+  - Pappus hexagon theorem
+  - Pascal mystic hexagram
+  - Brianchon theorem
+  - Feuerbach nine-point circle
+  - Morley trisector theorem
+  - Napoleon theorem
+  - Fermat-Torricelli point
+  - Lemoine symmedian point
+  - Brocard angle
+  - Steiner inellipse
+  - Marden theorem
+  - Simson-Wallace line
+  - Erdos-Mordell inequality
+  - Lean 4 formal verification

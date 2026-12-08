@@ -1,0 +1,7 @@
+name = "ProjectiveTriangleConicGeometry"
+version = "1.0.0"
+defaultTargets = ["ProjectiveTriangleConicGeometry"]
+
+[[lean_lib]]
+name = "ProjectiveTriangleConicGeometry"
+moreLeanArgs = ["-DwarningAsError=true"]
